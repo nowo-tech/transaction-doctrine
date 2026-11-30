@@ -13,6 +13,7 @@
     - [A bundle's own entity manager (1.7)](#a-bundles-own-entity-manager-17)
   - [Controllers: `#[AsWriteUnit]`](#controllers-aswriteunit)
   - [Messenger middleware](#messenger-middleware)
+  - [Replays and the host's entities (1.8)](#replays-and-the-hosts-entities-18)
   - [Request memos between attempts (1.4.0)](#request-memos-between-attempts-140)
 - [Lock-conflict answer: 409 + Retry-After](#lock-conflict-answer-409--retry-after)
   - [Exception-mapping and response hooks](#exception-mapping-and-response-hooks)
