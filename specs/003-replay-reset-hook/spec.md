@@ -2,7 +2,7 @@
 
 **Feature Branch**: `feat/reset-between-attempts`  
 **Status**: Active (next minor, 1.4.0)  
-**Source**: SYMFONY-BEACON spec 241 T020 review, 2026-11-18. Beacon's per-request memos (LeaveDirectory, LeaveAccess,
+**Source**: host application spec 241 T020 review, 2026-11-18. The host application's per-request memos (LeaveDirectory, LeaveAccess,
 OrganizationContext, RoomChannelAccess) keep entities; a write unit clears or resets the entity managers between
 attempts, so a replay used detached entities (`ORMInvalidArgumentException`, a 500 instead of the 409; or silent
 no-ops).
