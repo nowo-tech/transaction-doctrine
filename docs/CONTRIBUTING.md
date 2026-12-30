@@ -58,7 +58,7 @@ every supported DBAL / ORM major.
 ## Commits and pull requests
 
 - Conventional commit subjects (`feat:`, `fix:`, `docs:`, `refactor:`, `test:`, `chore:`).
-- No AI co-author trailers of any kind (REQ-GIT-001).
+- No AI co-author trailers of any kind (REQ-GIT-001), see [GitHub Actions CI](GITHUB_CI.md).
 - One topic per pull request, with the changelog entry in the same pull request.
 - `main` is protected: pull request plus green CI, no force-push, no deletion (REQ-GIT-002).
 
