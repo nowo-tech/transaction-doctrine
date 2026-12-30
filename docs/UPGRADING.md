@@ -461,7 +461,7 @@ A write unit clears (or resets) the entity managers before replaying its work. *
 implement `ResetBetweenAttemptsInterface`, or store ids**: otherwise a replay gets the failed attempt's detached
 entities and fails with `ORMInvalidArgumentException` (a 500 instead of the 409) or drops its changes silently. With
 autoconfiguration nothing else is needed; order memos with `#[AsTaggedItem(priority: …)]` when one derives from another
-(see [USAGE](USAGE.md#request-memos-between-attempts-140)). Beacon: LeaveDirectory, LeaveAccess, OrganizationContext and
+(see [USAGE](USAGE.md#request-memos-between-attempts-140)). In the host application: LeaveDirectory, LeaveAccess, OrganizationContext and
 RoomChannelAccess.
 
 - `WriteUnit::run()` accepts an optional unit name (`run($work, 'invoice_pay')`), carried by `WriteUnitRetryEvent`.
@@ -501,7 +501,7 @@ Without the bundle registered nothing changes in your application.
 
 ### Default lock-conflict status: 409
 
-Owner platform decision (Beacon re-audit 2026-11-17, OTHER REQ-SCALE-002): **one lock-conflict status, 409 Conflict +
+Owner platform decision (host application re-audit 2026-11-17, OTHER REQ-SCALE-002): **one lock-conflict status, 409 Conflict +
 `Retry-After`**. With the bundle registered:
 
 - a write unit that still conflicts on its last attempt is answered **409** with `Retry-After: 1`;

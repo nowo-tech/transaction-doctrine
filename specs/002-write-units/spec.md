@@ -2,7 +2,7 @@
 
 **Feature Branch**: `feat/kit79-write-units`  
 **Status**: Active (1.3.0)  
-**Source**: Beacon re-audit 2026-11-17, row KIT-79 (Beacon spec 239 `src/Shared/Concurrency/**`); owner platform decision
+**Source**: host application re-audit 2026-11-17, row KIT-79 (host application spec 239 `src/Shared/Concurrency/**`); owner platform decision
 "one lock-conflict status: 409 + Retry-After" (OTHER REQ-SCALE-002); TaskBoard API small ask C2.
 
 **Package**: `nowo-tech/transaction-doctrine`  
@@ -12,7 +12,7 @@
 
 ## Summary
 
-Move the generic parts of Beacon's write units into the package so every bundle and host gets them by configuration:
+Move the generic parts of the host application's write units into the package so every bundle and host gets them by configuration:
 replay a deadlock or lock wait timeout at the outermost unit (programmatic API, `#[AsWriteUnit]` controllers,
 Messenger middleware), answer the final conflict with one platform status (409 + `Retry-After` by default, 503 kept by
 configuration) in JSON or a branded HTML page, keep connections and entity managers healthy in FrankenPHP worker mode,
@@ -131,4 +131,4 @@ unit; closed managers are reset at every main request.
 
 - A runtime dependency on Symfony (the bundle is optional; Symfony packages are dev requirements and suggestions).
 - Changing ChatKit, Wiki or TimeTrack here (each bumps in its own minor; see `docs/UPGRADING.md`).
-- Beacon's self-report to its own monitoring (a host concern; the responder logs).
+- The host application's self-report to its own monitoring (a host concern; the responder logs).
