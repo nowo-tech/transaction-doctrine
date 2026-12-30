@@ -80,7 +80,7 @@ unchanged.
 ## Assumptions
 
 - The host application provides the DBAL connection or the Doctrine entity manager; Doctrine ORM is needed only for the entity-manager variant.
-- The caller decides whether to run the operation again; the runner does not retry.
+- The runner does not retry: its caller decides whether to run the operation again. The write units replay a unit after a lock conflict, up to `max_attempts` attempts (default 3), when a replay is safe.
 
 ---
 
@@ -94,7 +94,7 @@ unchanged.
 
 ## Explicit non-goals
 
-- Retrying (the retrying Symfony adapter is DoctrineDeadlockRetryBundle 3.0).
+- Retrying inside `DoctrineTransactionRunner` (replays belong to the write units; the retrying Symfony adapter is DoctrineDeadlockRetryBundle 3.0).
 - A runtime Symfony dependency (the 1.3.0 bundle, spec 002, is optional).
 
 ---
