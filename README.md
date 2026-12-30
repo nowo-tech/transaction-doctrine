@@ -128,6 +128,7 @@ is safe in a long-running worker.
 
 - [Concurrency (REQ-RUNTIME-003)](docs/CONCURRENCY.md)
 - [PSR evaluation (REQ-CS-007)](docs/PSR.md)
+- [GitHub Actions CI requirements](docs/GITHUB_CI.md)
 
 ## Tests and coverage
 
