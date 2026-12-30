@@ -4,7 +4,8 @@
 **Status**: Active  
 
 **Package**: `nowo-tech/transaction-doctrine`  
-**Code inventory**: [`code-inventory.md`](code-inventory.md)
+**Code inventory**: [`code-inventory.md`](code-inventory.md)  
+**Integrator specification**: [`docs/SPEC-DRIVEN-DEVELOPMENT.md`](../../docs/SPEC-DRIVEN-DEVELOPMENT.md) (integrator docs: [installation](../../docs/INSTALLATION.md), [configuration](../../docs/CONFIGURATION.md), [usage](../../docs/USAGE.md))
 
 ---
 
@@ -67,6 +68,19 @@ unchanged.
 
 - **FR-OBS-001**: `SafeLog` (internal) — optional PSR-3 logging that never breaks the failure path: a throwing logger
   is ignored and contexts carry class names, codes and counters only, never SQL, parameters or messages.
+
+---
+
+## Key entities
+
+- **`DoctrineTransactionRunner`**: runs one operation for a DBAL connection or an entity manager.
+- **`TransientStorageFailure`** (from `nowo-tech/transaction-contract`): what a transient storage error becomes.
+- **`TransientFailureKind`**: the kind of a transient failure.
+
+## Assumptions
+
+- The host application provides the DBAL connection or the Doctrine entity manager; Doctrine ORM is needed only for the entity-manager variant.
+- The caller decides whether to run the operation again; the runner does not retry.
 
 ---
 
