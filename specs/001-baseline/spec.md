@@ -4,7 +4,8 @@
 **Status**: Active  
 
 **Package**: `nowo-tech/transaction-doctrine`  
-**Code inventory**: [`code-inventory.md`](code-inventory.md)
+**Code inventory**: [`code-inventory.md`](code-inventory.md)  
+**Integrator specification**: [`docs/SPEC-DRIVEN-DEVELOPMENT.md`](../../docs/SPEC-DRIVEN-DEVELOPMENT.md) (integrator docs: [installation](../../docs/INSTALLATION.md), [configuration](../../docs/CONFIGURATION.md), [usage](../../docs/USAGE.md))
 
 ---
 
@@ -70,6 +71,19 @@ unchanged.
 
 ---
 
+## Key entities
+
+- **`DoctrineTransactionRunner`**: runs one operation for a DBAL connection or an entity manager.
+- **`TransientStorageFailure`** (from `nowo-tech/transaction-contract`): what a transient storage error becomes.
+- **`TransientFailureKind`**: the kind of a transient failure.
+
+## Assumptions
+
+- The host application provides the DBAL connection or the Doctrine entity manager; Doctrine ORM is needed only for the entity-manager variant.
+- The runner does not retry: its caller decides whether to run the operation again. The write units replay a unit after a lock conflict, up to `max_attempts` attempts (default 3), when a replay is safe.
+
+---
+
 ## Success Criteria
 
 - **SC-001**: **52/52** `src/` files mapped (plus `aliases.php`).
@@ -80,7 +94,7 @@ unchanged.
 
 ## Explicit non-goals
 
-- Retrying (the retrying Symfony adapter is DoctrineDeadlockRetryBundle 3.0).
+- Retrying inside `DoctrineTransactionRunner` (replays belong to the write units; the retrying Symfony adapter is DoctrineDeadlockRetryBundle 3.0).
 - A runtime Symfony dependency (the 1.3.0 bundle, spec 002, is optional).
 
 ---
